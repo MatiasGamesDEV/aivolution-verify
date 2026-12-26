@@ -4,12 +4,13 @@
 [![AIVOLUTION Verify MCP server](https://mcprush.com/badge/aivolution-verify-mcp/card.svg)](https://mcprush.com/to/aivolution-verify-mcp?ref=badge)
 
 [![AIVOLUTION Verify MCP Server — Serverdex Report Card A](https://serverdex.io/server/io-github-7583p-aivolution-verify/report-badge.svg)](https://serverdex.io/server/io-github-7583p-aivolution-verify?utm_source=report-badge)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-matiasgamesdev-aivolution-verify-148c5a53/badge.svg)](https://www.tensorblock.co/mcp/servers/github-matiasgamesdev-aivolution-verify-148c5a53)
 [![M8ven Score](https://m8ven.ai/badge/mcp/7583p-aivolution-verify-fhmzwf?v=48d140ec3e3506b28713845f36179885)](https://m8ven.ai/mcp/7583p-aivolution-verify-fhmzwf?s=readme)
 [![npm version](https://img.shields.io/npm/v/%40aivolution-verify%2Fmcp?color=0ea5e9&label=npm)](https://www.npmjs.com/package/@aivolution-verify/mcp)
 [![npm downloads/month](https://img.shields.io/npm/dm/%40aivolution-verify%2Fmcp?color=7c3aed&label=downloads)](https://www.npmjs.com/package/@aivolution-verify/mcp)
 [![MIT License](https://img.shields.io/badge/license-MIT-10b981)](./LICENSE)
 
-<sub>McPrush Security Grade A (899/mo · 11 tools · 14 clients · v1.7.3) · Serverdex Report Card A (80/100) · M8ven Grade B — Emerging (commit `d0dd211`, 2026-12-24) · [Glama MCP Listing](https://glama.ai/mcp/servers/MatiasGamesDEV/aivolution-verify)</sub>
+<sub>McPrush Security Grade A (899/mo · 11 tools · 14 clients · v1.7.3) · Serverdex Report Card A (80/100) · [TensorBlock MCP Index](https://www.tensorblock.co/mcp/servers/github-matiasgamesdev-aivolution-verify-148c5a53) (PR #12748 merged) · M8ven Grade B — Emerging (commit `d0dd211`, 2026-12-24) · [Glama MCP Listing](https://glama.ai/mcp/servers/MatiasGamesDEV/aivolution-verify)</sub>
 <!-- AIV_TRUST_BADGES_END -->
 
 > **Created by Matias Games DEV** · *Intelligence creates value. Proof creates trust.*  
