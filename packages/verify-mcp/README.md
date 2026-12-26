@@ -1,4 +1,6 @@
 # @aivolution-verify/mcp
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-matiasgamesdev-aivolution-verify-148c5a53/badge.svg)](https://www.tensorblock.co/mcp/servers/github-matiasgamesdev-aivolution-verify-148c5a53)
+
 
 Hardened local least-privilege MCP server for AIVOLUTION Verify — 11 read-only cryptographic, game QA, test, and agent verification tools with explicit MCP annotations and sliding-window rate limiting.
 
