@@ -1,0 +1,28 @@
+name: Bug Report
+description: Report a reproducible defect in @aivolution-verify/mcp, CLI, or GameVerify recorders.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Never paste `AIV_MCP_TOKEN`, private keys, or confidential source code."
+  - type: input
+    id: version
+    attributes:
+      label: Package Version
+      placeholder: "e.g., @aivolution-verify/mcp@1.7.3"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal Reproduction Steps
+      placeholder: "Command or tool call + sanitized sample XML/JSON"
+    validations:
+      required: true
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: Expected vs Actual Behavior
+    validations:
+      required: true
