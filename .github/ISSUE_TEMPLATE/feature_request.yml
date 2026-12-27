@@ -1,0 +1,15 @@
+name: Feature or Parser Request
+description: Suggest a new deterministic test format, engine hook, or verification gate.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What false-positive or QA gap does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Sample sanitized input format / spec link
