@@ -1,0 +1,55 @@
+name: First-Install Feedback (20 sec)
+description: Tell us what worked or broke during your first 3 minutes with AIVOLUTION Verify MCP.
+title: "[Install Feedback] "
+labels: ["onboarding", "feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: "Never paste `AIV_MCP_TOKEN`, `.env` files, or private source code."
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows (PowerShell / cmd)
+        - macOS (Apple Silicon / Intel)
+        - Linux
+        - WSL2
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: MCP Client / Game Engine
+      options:
+        - Claude Desktop
+        - Claude Code CLI
+        - Gemini CLI
+        - OpenAI Codex CLI
+        - Cursor
+        - VS Code
+        - Unity
+        - Godot 4
+        - CLI / Script only
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Did your first verification succeed in under 3 minutes?
+      options:
+        - Yes — worked first try
+        - Yes — after fixing a config issue
+        - No — got stuck
+    validations:
+      required: true
+  - type: textarea
+    id: friction
+    attributes:
+      label: What slowed you down or broke? (exact sanitized error if any)
+      placeholder: "e.g., ENOENT spawning npx on Windows, JSON path escaping, confusing AIV_MCP_TOKEN step..."
+  - type: textarea
+    id: wanted
+    attributes:
+      label: Which test report format or integration would make you keep this installed?
+      placeholder: "e.g., pytest JSON, cargo nextest, go test -json, Unreal, GitHub PR comment..."
