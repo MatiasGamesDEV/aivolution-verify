@@ -1,0 +1,13 @@
+# DeepSeek Harness (dsh / @deepseek-ai/dsh-mcp-client) — AIVOLUTION Verify MCP v1.7.3
+# Compatible via standard stdio transport.
+# SECURITY: NEVER remove or weaken AIV_MCP_TOKEN (>= 16 chars, constant-time SHA-256 verified in memory).
+# Generate locally first: node -e "console.log(require('crypto').randomBytes(24).toString('hex'))"
+mcpServers:
+  aivolution-verify:
+    command: "npx" # On Windows GUI hosts, change to "npx.cmd"
+    args:
+      - "--yes"
+      - "@aivolution-verify/mcp@1.7.3"
+    env:
+      AIV_MCP_TOKEN: "REPLACE_WITH_32_CHAR_HEX_FROM_crypto_randomBytes_24"
+      AIV_PROJECT_ROOT: "/ABSOLUTE/PATH/TO/YOUR/PROJECT"
