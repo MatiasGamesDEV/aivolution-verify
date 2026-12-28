@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="3" failures="1" errors="0" time="0.214">
+  <testsuite name="GodotGutSmoke" tests="3" failures="1" errors="0">
+    <testcase classname="res://test/test_player.gd" name="test_jump_impulse" time="0.042"/>
+    <testcase classname="res://test/test_inventory.gd" name="test_stack_cap" time="0.031"/>
+    <testcase classname="res://test/test_audio.gd" name="test_bus_mute_persists" time="0.141">
+      <failure message="Expected Master bus muted=true after reload"/>
+    </testcase>
+  </testsuite>
+</testsuites>
