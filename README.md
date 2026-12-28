@@ -46,6 +46,19 @@
 | `@aivolution-verify/agent-economy` | **`1.7.1`** | Agent identity, reputation, dispute engine & measured reliability |
 | `@aivolution-verify/webverify` | **`1.7.1`** | SSRF-hardened passive HTML/SEO/WCAG/Security URL analyzer |
 
+
+## First Verification in Under 3 Minutes (Zero Card · Zero Wallet)
+```bash
+git clone https://github.com/MatiasGamesDEV/aivolution-verify.git
+cd aivolution-verify
+node examples/activation/verify-in-3min.mjs
+# Generate OS-specific config (Windows npx.cmd / macOS / Linux) with a fresh local token:
+node scripts/mcp-quickstart.mjs --client claude-desktop
+```
+- **Full 3-Min Guide:** [docs/ACTIVATION_3MIN_GUIDE.md](./docs/ACTIVATION_3MIN_GUIDE.md) · **Troubleshooting:** [docs/FIRST_INSTALL_TROUBLESHOOTING.md](./docs/FIRST_INSTALL_TROUBLESHOOTING.md)
+- **Starter Configs:** `examples/activation/{claude,gemini,codex,cursor,vscode,unity,godot}/`
+- **20-Second Feedback (bugs, friction, wanted formats):** [Open First-Install Feedback](https://github.com/MatiasGamesDEV/aivolution-verify/issues/new?template=first_install_feedback.yml)
+
 ## Quickstart (< 2 Minutes · Zero Card · Zero Wallet)
 ```bash
 # Generate a local 32+ char token (never commit secrets)
