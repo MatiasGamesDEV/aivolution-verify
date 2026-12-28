@@ -1,0 +1,94 @@
+name: Clean-Room Public npm Matrix (Win / macOS / Linux)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/clean-room-npm-matrix.yml'
+permissions:
+  contents: read
+jobs:
+  clean-room-npm:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Clean-room test @aivolution-verify/mcp@1.7.3 from public npm
+        shell: bash
+        run: |
+          node --input-type=module << 'EOF'
+          import crypto from 'node:crypto';
+          import fs from 'node:fs';
+          import os from 'node:os';
+          import path from 'node:path';
+          import readline from 'node:readline';
+          import { spawn } from 'node:child_process';
+
+          const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'aiv-ci-clean-'));
+          const isWin = process.platform === 'win32';
+          const cmd = isWin ? 'npx.cmd' : 'npx';
+          const token = crypto.randomBytes(24).toString('hex');
+          const t0 = Date.now();
+
+          // 1. Fail-closed without token
+          const noTok = await new Promise((resolve) => {
+            const c = spawn(cmd, ['--yes', '@aivolution-verify/mcp@1.7.3'], {
+              cwd: tmp, env: { ...process.env, AIV_MCP_TOKEN: '' },
+              stdio: ['pipe', 'pipe', 'pipe'], shell: isWin
+            });
+            let err = '';
+            c.stderr.on('data', (d) => (err += d));
+            const timer = setTimeout(() => { c.kill(); resolve({ code: -1, err }); }, 20000);
+            c.on('close', (code) => { clearTimeout(timer); resolve({ code, err }); });
+            c.stdin.end();
+          });
+          if (noTok.code !== 3 || !noTok.err.includes('AIV_MCP_TOKEN')) {
+            throw new Error('Expected fail-closed exit 3 without token, got: ' + JSON.stringify(noTok));
+          }
+
+          // 2. Full MCP handshake + tools/list + JUnit check
+          const child = spawn(cmd, ['--yes', '@aivolution-verify/mcp@1.7.3'], {
+            cwd: tmp, env: { ...process.env, AIV_MCP_TOKEN: token, AIV_PROJECT_ROOT: tmp },
+            stdio: ['pipe', 'pipe', 'pipe'], shell: isWin
+          });
+          const pending = new Map();
+          const rl = readline.createInterface({ input: child.stdout });
+          rl.on('line', (line) => {
+            const s = line.trim();
+            if (!s.startsWith('{')) return;
+            try { const m = JSON.parse(s); if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } } catch {}
+          });
+          let seq = 1;
+          const rpc = (method, params = {}) => new Promise((res, rej) => {
+            const id = seq++;
+            const tm = setTimeout(() => rej(new Error('Timeout ' + method)), 30000);
+            pending.set(id, (m) => { clearTimeout(tm); res(m); });
+            child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id, method, params }) + '\n');
+          });
+          try {
+            const init = await rpc('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'ci-clean-room', version: '1.0' }, _meta: { authToken: token } });
+            if (init.error || init.result?.serverInfo?.version !== '1.7.3') throw new Error('Bad init: ' + JSON.stringify(init));
+            child.stdin.write(JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }) + '\n');
+            const list = await rpc('tools/list');
+            const tools = list.result?.tools ?? [];
+            if (tools.length !== 11 || !tools.every((t) => t.annotations?.readOnlyHint === true && t.annotations?.openWorldHint === false)) {
+              throw new Error('Bad tools list: ' + tools.length);
+            }
+            const rep = await rpc('tools/call', {
+              name: 'aiv_verify_test_report',
+              arguments: { format: 'junit', rawContent: '<testsuite tests="2" failures="1"><testcase name="a"/><testcase name="b"><failure message="x"/></testcase></testsuite>' }
+            });
+            const parsed = JSON.parse(rep.result.content[0].text);
+            if (parsed.status !== 'FAIL' || parsed.passed !== 1 || parsed.failed !== 1) throw new Error('Bad JUnit verdict: ' + JSON.stringify(parsed));
+            console.log(JSON.stringify({ ok: true, platform: process.platform, arch: process.arch, node: process.version, tools: tools.length, junitVerdict: parsed.status, elapsedMs: Date.now() - t0 }));
+          } finally {
+            rl.close();
+            child.stdin.end();
+            child.kill();
+          }
+          EOF
