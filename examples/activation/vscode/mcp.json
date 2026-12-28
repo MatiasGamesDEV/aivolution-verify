@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "aivolution-verify": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["--yes", "@aivolution-verify/mcp@1.7.3"],
+      "env": {
+        "AIV_MCP_TOKEN": "REPLACE_WITH_32_CHAR_HEX_FROM_crypto_randomBytes_24",
+        "AIV_PROJECT_ROOT": "${workspaceFolder}"
+      }
+    }
+  }
+}
