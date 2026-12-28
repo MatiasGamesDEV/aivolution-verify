@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Failed(Child)" total="3" passed="2" failed="1" skipped="0" inconclusive="0">
+  <test-suite type="Assembly" name="GameTests.dll" result="Failed" total="3" passed="2" failed="1">
+    <test-case name="Physics.PlayerStaysGrounded" result="Passed" duration="0.012"/>
+    <test-case name="SaveSystem.RoundTripJson" result="Passed" duration="0.018"/>
+    <test-case name="Performance.BurstScene1PctLow" result="Failed" duration="1.402">
+      <failure><message>1% low dropped below 30 FPS (7.99 FPS measured during burst)</message></failure>
+    </test-case>
+  </test-suite>
+</test-run>
